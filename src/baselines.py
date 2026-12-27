@@ -13,7 +13,7 @@ class GlobalMean:
         self.mu = train ["rating"]. mean()
         return self
 
-    def predict (self, ratings):
+    def predict(self, ratings):
         return np.full (len (ratings), self.mu)
 
 class UserMovieBias:
@@ -24,7 +24,7 @@ class UserMovieBias:
 
     def fit (self, train):
         self.mu = train ["rating"]. mean()
-        residual = train ["rating"] - self.mu
+        residual = train ["rating'] - self.mu
         self.b_i = residual.groupby (train ["movie_id"]). mean()
         residual = residual - train ["movie_id"]. map (self.b_i)
         self.b_u = residual.groupby (train ["user_id"]). mean()
@@ -34,4 +34,4 @@ class UserMovieBias:
         # A user or movie missing from training gets a bias of 0.
         b_u = ratings ["user_id"]. map (self.b_u). fillna (0)
         b_i = ratings ["movie_id"]. map (self.b_i). fillna (0)
-        return (self.mu + b_u + b_i). to_numpy()
+        return (self.nu + b_u + b_i). to_numpy()
