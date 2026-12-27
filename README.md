@@ -2,6 +2,17 @@
 
 Predicting movie ratings on [MovieLens 100K](https://grouplens.org/datasets/movielens/100k/), starting with two simple baselines that later models have to beat.
 
+## Results
+
+| Model | Validation RMSE |
+|---|---|
+| Global mean | 1.1253 |
+| User and movie bias | 0.9415 |
+
+Adding user and movie biases lowers validation RMSE by about 16% compared with the global mean, so 0.9415 is the score later models have to beat.
+
+Run `python evaluate.py` to reproduce these results.
+
 ## Baselines
 
 | Model | Prediction | Idea |
@@ -13,9 +24,11 @@ Models are scored by root mean squared error, in stars (lower is better):
 
 $$\text{RMSE} = \sqrt{\frac{1}{N}\sum_{(u,i)}\left(r_{ui} - \hat r_{ui}\right)^2}$$
 
-## Results
+## Method
 
-Run `python evaluate.py` to print the validation RMSE for both baselines.
+- Random 80/10/10 split into train, validation and test, with a fixed seed.
+- $\mu$, $b_u$ and $b_i$ are computed from training ratings only, so nothing leaks from validation or test.
+- Models are compared on validation. The test set is kept for the final comparison.
 
 ## Run it
 
@@ -28,12 +41,6 @@ python evaluate.py
 ```
 
 The first run downloads the dataset into `data/`, which is not committed.
-
-## Method
-
-- Random 80/10/10 split into train, validation and test, with a fixed seed.
-- $\mu$, $b_u$ and $b_i$ are computed from training ratings only, so nothing leaks from validation or test.
-- Models are compared on validation. The test set is kept for the final comparison.
 
 ## Files
 
