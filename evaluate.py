@@ -14,7 +14,7 @@ def main():
         trained = model.fit (train)
         predicted = trained.predict (valid)
         score = rmse (valid["rating"], predicted)
-        print (f"| {name} | {score:.4f} |"
+        print (f"| {name} | {score:.4f} |")
 
 if __name__ == "__main__":
     main()
