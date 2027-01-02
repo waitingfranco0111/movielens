@@ -7,7 +7,7 @@ from pathlib import Path
 import pandas as pd
 
 URL = "https://files.grouplens.org/datasets/movielens/ml-100k.zip"
-DATA_DIR = Path (__file__). resolve(). parents [1] / "data"
+DATA_DIR = Path(__file__). resolve(). parents[1] / "data"
 COLUMNS = ["user_id", "movie_id", "rating", "timestamp"]
 
 def download (data_dir = DATA_DIR):
@@ -25,6 +25,6 @@ def load_ratings (path = None):
 def split (ratings, seed = 42):
     """Shuffle, then split 80 / 10 / 10 into train, validation and test."""
     df = ratings.sample (frac = 1, random_state = seed). reset_index (drop = True)
-    a, b = int (len (df) * 0.8), int (len (df) * 0.9)
-    train, val, test = df [:a], df [a:b], df [b:]
+    a, b = int (len(df) * 0.8), int (len(df) * 0.9)
+    train, val, test = df[:a], df[a:b], df[b:]
     return train, val, test
