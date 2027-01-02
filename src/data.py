@@ -12,10 +12,10 @@ COLUMNS = ["user_id", "movie_id", "rating", "timestamp"]
 
 def download (data_dir = DATA_DIR):
     """Download the dataset once. Later calls reuse the saved copy."""
-    path = Path (data_dir) / "ml-100k" / "u.data"
-    if not path.exists ():
+    path = Path(data_dir) / "ml-100k" / "u.data"
+    if not path.exists():
         with urllib.request.urlopen (URL) as response:
-            zipfile.ZipFile (io.BytesIO (response.read())). extractall (data_dir)
+            zipfile.ZipFile (io.BytesIO (response.read())). extractall(data_dir)
     return path
 
 def load_ratings (path = None):
